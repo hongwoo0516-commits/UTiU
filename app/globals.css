@@ -5,11 +5,10 @@
   --surface-2: #18212c;
   --ink: #e6edf3;
   --muted: #8b98a9;
-  --primary: #3ee6a8;
-  --primary-hover: #6af0bf;
+  --primary: #56c79b;
+  --primary-hover: #6fd3ab;
   --on-primary: #04241a;
-  --accent: #7aa2ff;
-  --soft: rgba(62, 230, 168, .09);
+  --soft: rgba(86, 199, 155, .1);
   --border: #222c38;
   --border-strong: #334152;
   --danger: #ff7a7a;
@@ -225,54 +224,29 @@ input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="
 .board-page .empty-state h2 { font-size: 18px; margin-top: 15px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- Dark developer theme layer ---------- */
-body {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(900px 480px at 85% -10%, rgba(62, 230, 168, .10), transparent 60%),
-    radial-gradient(700px 420px at -10% 10%, rgba(122, 162, 255, .08), transparent 60%),
-    linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
-  background-size: auto, auto, 32px 32px, 32px 32px;
-  background-attachment: fixed;
-}
-::selection { background: rgba(62, 230, 168, .3); color: var(--ink); }
-.site-header { position: sticky; top: 0; z-index: 20; background: rgba(11, 15, 20, .72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+/* ---------- Dark theme layer (restrained) ---------- */
+body { background: var(--background); }
+::selection { background: rgba(86, 199, 155, .28); color: var(--ink); }
+.site-header { background: var(--background); }
 .header-inner { height: 72px; }
-.header-inner nav:first-child::before { content: "~/utiu"; font-family: var(--mono); font-size: 13px; color: var(--primary); margin-right: 8px; padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: 6px; }
-.nav-link { font-family: var(--mono); font-weight: 500; color: var(--muted); transition: color .15s; }
-.nav-link:hover { color: var(--primary); }
+.nav-link { color: var(--muted); transition: color .15s; }
+.nav-link:hover { color: var(--ink); }
 .eyebrow { font-family: var(--mono); font-weight: 500; letter-spacing: 1px; }
-.eyebrow::before { content: ">"; color: var(--accent); }
-.button { transition: background .15s, border-color .15s, box-shadow .2s, transform .15s; }
-.button.primary:hover { box-shadow: 0 0 0 1px var(--primary), 0 8px 28px -8px rgba(62, 230, 168, .55); transform: translateY(-1px); }
 .button.secondary { color: var(--ink); }
-.button.secondary:hover { border-color: var(--primary); background: var(--surface-2); color: var(--primary); }
+.button.secondary:hover { border-color: var(--border-strong); background: var(--surface-2); }
 h1, h2, h3 { color: var(--ink); }
 .page-heading h1, .public-profile h1, .login-card h1 { letter-spacing: -.5px; }
-.page-heading h1::after, .login-card h1::after { content: "_"; color: var(--primary); margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
-.stat-card, .learning-card, .class-project, .post-list, .editor-card, .post-article, .auth-card { background: linear-gradient(180deg, rgba(255, 255, 255, .025), transparent 40%), var(--surface); }
-.stat-card, .learning-card, .class-project { transition: border-color .2s, box-shadow .2s, transform .2s; }
-.stat-card:hover, .learning-card:hover, .class-project:hover { border-color: rgba(62, 230, 168, .45); box-shadow: 0 12px 40px -20px rgba(62, 230, 168, .35); }
-.learning-card:hover { transform: translateY(-2px); }
+.stat-card, .learning-card, .class-project { transition: border-color .15s; }
+.stat-card:hover, .learning-card:hover, .class-project:hover { border-color: var(--border-strong); }
 .stat-card strong { font-family: var(--mono); font-weight: 600; }
-.portfolio-panel { background: linear-gradient(120deg, rgba(62, 230, 168, .10), rgba(122, 162, 255, .08)); border-color: rgba(62, 230, 168, .25); }
-.class-project { border-left: 3px solid var(--primary); }
-.class-project-stack li, .tag, .mini-tag, .post-kind { font-family: var(--mono); font-weight: 500; }
-.class-project-stack li { background: transparent; border: 1px solid rgba(62, 230, 168, .35); }
-.class-project-stack li::before { content: "#"; opacity: .6; margin-right: 2px; }
-.class-project-features li::marker { content: "▸ "; color: var(--primary); }
-.card-top time, .post-row time, .post-meta, .board-count, .timeline-date, .public-count { font-family: var(--mono); }
-.avatar { background: linear-gradient(135deg, var(--primary), var(--accent)); color: var(--on-primary); }
-.public-profile { border-bottom-style: dashed; }
-.public-count { border: 1px solid rgba(62, 230, 168, .3); }
-input:not([type="checkbox"]), select, textarea { background: var(--background); border-color: var(--border-strong); transition: border-color .15s, box-shadow .15s; }
-input:not([type="checkbox"]):focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(62, 230, 168, .18); }
-.login-card { border-color: var(--border-strong); box-shadow: 0 30px 80px -30px #000, 0 0 0 1px rgba(62, 230, 168, .08); }
-.post-row.notice-row { box-shadow: inset 3px 0 0 var(--primary); }
-.board-tab { font-family: var(--mono); }
-.empty-state { background: rgba(18, 24, 32, .6); }
-@keyframes blink { 50% { opacity: 0; } }
+.portfolio-panel { background: var(--surface); }
+.class-project-stack li { background: var(--surface-2); color: var(--ink); font-weight: 500; }
+.card-top time, .post-row time, .board-count { font-family: var(--mono); }
+.avatar { background: var(--surface-2); color: var(--primary); }
+input:not([type="checkbox"]), select, textarea { background: var(--background); border-color: var(--border-strong); }
+input:not([type="checkbox"]):focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+.login-card { box-shadow: none; }
+.post-row.notice-row { box-shadow: inset 2px 0 0 var(--primary); }
 
 @media (max-width: 1000px) {
   .hero { gap: 30px; }
@@ -333,9 +307,6 @@ input:not([type="checkbox"]):focus, select:focus, textarea:focus { outline: none
   .public-portfolio { padding-top: 34px; }
   .public-profile h1 { font-size: 26px; }
   .hero-note { font-size: 11px; }
-}
-@media (max-width: 440px) {
-  .header-inner nav:first-child::before { display: none; }
 }
 @media (max-width: 380px) {
   .container { width: calc(100% - 28px); }
