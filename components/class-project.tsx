@@ -1,4 +1,6 @@
-import { ArrowUpRight, BookOpen, Globe2 } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowUpRight, BookOpen, Globe2, ArrowRight } from 'lucide-react'
+import { getProject } from '@/lib/projects'
 
 // 수업 프로젝트(my-app)는 이 계정의 포트폴리오에만 표시합니다.
 // 다른 회원의 대시보드·공개 포트폴리오에는 나타나지 않습니다.
@@ -8,16 +10,10 @@ export function isClassProjectOwner(userId: string) {
   return userId === CLASS_PROJECT_OWNER_ID
 }
 
-const STACK = ['Next.js 16', 'React 19', 'TypeScript', 'MongoDB · Mongoose', 'Auth.js v5', 'Tailwind CSS 4']
-
-const FEATURES = [
-  'bcrypt 비밀번호 해시와 Auth.js 세션 기반 회원가입·로그인',
-  '로그인 시도 횟수 제한(Rate Limit)으로 무차별 대입 방지',
-  '상품 목록·상세 조회와 쿠키 기반 장바구니(가격은 서버에서 재조회)',
-  '주문 생성·주문 내역 조회, 본인 주문만 열람 가능',
-  '로그인 사용자만 작성할 수 있는 공지사항 게시판',
-  '미들웨어와 페이지 양쪽에서 세션을 확인하는 심층 방어',
-]
+// 기술 스택과 기능 목록은 프로젝트 페이지(lib/projects.ts)와 같은 데이터를 씁니다.
+const MY_APP = getProject('my-app')!
+const STACK = MY_APP.stack
+const FEATURES = MY_APP.highlights
 
 export function ClassProject() {
   return (
@@ -60,6 +56,9 @@ export function ClassProject() {
             <li key={feature}>{feature}</li>
           ))}
         </ul>
+        <Link href="/projects" className="text-link class-project-more">
+          다른 프로젝트 보기<ArrowRight size={15} />
+        </Link>
       </div>
     </section>
   )
