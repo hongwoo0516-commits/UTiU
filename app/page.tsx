@@ -38,7 +38,7 @@ export default async function Home() {
           <p className="eyebrow">PORTFOLIO</p>
           <h1>{name || '홍영우'}</h1>
           <p className="home-hero-lead">
-            {bio || '오늘 배운 것을 기록하고, 직접 만든 프로젝트로 성장 과정을 보여 드려요.'}
+            {bio || '배운 것을 기록하고, 프로젝트 과정'}
           </p>
           <div className="home-hero-actions">
             <Link href="/projects" className="button primary">
