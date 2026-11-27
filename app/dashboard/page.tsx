@@ -62,8 +62,27 @@ export default async function DashboardPage() {
         </div>
       </section>
       <section className="class-project" aria-labelledby="class-project-title">
-        <div>
-          <h2 id="class-project-title">수업에서 만든 프로젝트</h2>
+        <div className="class-project-body">
+          <p className="eyebrow">CLASS PROJECT · 웹서버보안프로그래밍</p>
+          <h2 id="class-project-title">수업에서 만든 프로젝트 — 쇼핑몰 웹 서비스</h2>
+          <p>
+            회원가입·로그인부터 상품 조회, 장바구니, 주문, 공지사항까지 구현한
+            풀스택 쇼핑몰입니다. 서버에서 권한과 가격을 다시 확인하는 등 웹 서버
+            보안을 중심으로 설계했습니다.
+          </p>
+          <ul className="class-project-stack" aria-label="사용 기술">
+            {['Next.js 16', 'React 19', 'TypeScript', 'MongoDB · Mongoose', 'Auth.js v5', 'Tailwind CSS 4'].map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
+          <ul className="class-project-features">
+            <li>bcrypt 비밀번호 해시와 Auth.js 세션 기반 회원가입·로그인</li>
+            <li>로그인 시도 횟수 제한(Rate Limit)으로 무차별 대입 방지</li>
+            <li>상품 목록·상세 조회와 쿠키 기반 장바구니(가격은 서버에서 재조회)</li>
+            <li>주문 생성·주문 내역 조회, 본인 주문만 열람 가능</li>
+            <li>로그인 사용자만 작성할 수 있는 공지사항 게시판</li>
+            <li>미들웨어와 페이지 양쪽에서 세션을 확인하는 심층 방어</li>
+          </ul>
         </div>
         <div className="class-project-actions">
           <a
