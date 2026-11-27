@@ -14,7 +14,8 @@ export default async function DashboardPage() {
   const records = await getOwnLearnings(user.id)
   const publicCount = records.filter((r) => r.isPublic).length
   return (
-    <div className="container dashboard">
+    <div className="container dashboard dashboard-layout">
+      <aside className="dashboard-side">
       <div className="page-heading">
         <div>
           <p className="eyebrow">MY LEARNING JOURNEY</p>
@@ -61,8 +62,10 @@ export default async function DashboardPage() {
           </div>
         </div>
       </section>
+      </aside>
+      <div className="dashboard-main">
       <section className="class-project" aria-labelledby="class-project-title">
-        <div className="class-project-body">
+        <div className="class-project-intro">
           <p className="eyebrow">CLASS PROJECT · 웹서버보안프로그래밍</p>
           <h2 id="class-project-title">수업에서 만든 프로젝트 — 쇼핑몰 웹 서비스</h2>
           <p>
@@ -70,6 +73,26 @@ export default async function DashboardPage() {
             풀스택 쇼핑몰입니다. 서버에서 권한과 가격을 다시 확인하는 등 웹 서버
             보안을 중심으로 설계했습니다.
           </p>
+          <div className="class-project-actions">
+            <a
+              href="https://github.com/hongwoo0516-commits/my-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button secondary"
+            >
+              <BookOpen size={17} />GitHub 보기<ArrowUpRight size={16} />
+            </a>
+            <a
+              href="https://my-app-beta-five-89.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button primary"
+            >
+              <Globe2 size={17} />사이트 보기<ArrowUpRight size={16} />
+            </a>
+          </div>
+        </div>
+        <div className="class-project-detail">
           <ul className="class-project-stack" aria-label="사용 기술">
             {['Next.js 16', 'React 19', 'TypeScript', 'MongoDB · Mongoose', 'Auth.js v5', 'Tailwind CSS 4'].map((tech) => (
               <li key={tech}>{tech}</li>
@@ -84,31 +107,13 @@ export default async function DashboardPage() {
             <li>미들웨어와 페이지 양쪽에서 세션을 확인하는 심층 방어</li>
           </ul>
         </div>
-        <div className="class-project-actions">
-          <a
-            href="https://github.com/hongwoo0516-commits/my-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button secondary"
-          >
-            <BookOpen size={17} />GitHub 보기<ArrowUpRight size={16} />
-          </a>
-          <a
-            href="https://my-app-beta-five-89.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button primary"
-          >
-            <Globe2 size={17} />사이트 보기<ArrowUpRight size={16} />
-          </a>
-        </div>
       </section>
       {records.length > 0 && (
         <section className="records-section">
           <div className="records-heading">
             <p>학습 날짜가 최근인 순서로 보여요.</p>
           </div>
-          <div className="learning-grid">
+          <div className="learning-grid timeline-list">
             {records.map((record) => (
               <LearningCard
                 key={String(record._id)}
@@ -120,6 +125,7 @@ export default async function DashboardPage() {
           </div>
         </section>
       )}
+      </div>
     </div>
   )
 }
