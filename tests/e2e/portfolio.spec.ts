@@ -54,7 +54,8 @@ test("signup, ownership, privacy, edits, login and logout work with MongoDB", as
   await expect(page).toHaveURL(/\/dashboard$/);
   await expect(page.getByRole("heading", { name: "포트폴리오 테스트님의 배움 기록" })).toBeVisible();
   await page.goto("/");
-  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.getByRole("heading", { name: "대표 프로젝트" })).toBeVisible();
+  await page.goto("/dashboard");
   const portfolioPath = await page.getByRole("link", { name: "포트폴리오 보기" }).getAttribute("href");
 
   await page.getByRole("link", { name: "새 기록 작성", exact: true }).click();
@@ -224,7 +225,8 @@ test("entry opens login, links to signup, and forms fit desktop and mobile scree
   mkdirSync("artifacts/screenshots", { recursive: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("heading", { name: "대표 프로젝트" })).toBeVisible();
+  await page.goto("/login");
   await expect(page.getByRole("heading", { name: "로그인", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "회원가입", exact: true }).click();
   await expect(page).toHaveURL(/\/register$/);
@@ -245,5 +247,6 @@ test("entry opens login, links to signup, and forms fit desktop and mobile scree
   await page.goto("/login");
   await page.screenshot({ path: "artifacts/screenshots/login-mobile.png", fullPage: true });
   await page.goto("/");
-  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("heading", { name: "대표 프로젝트" })).toBeVisible();
+  await page.goto("/login");
 });

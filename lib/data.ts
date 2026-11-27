@@ -31,3 +31,13 @@ export async function getPublicPortfolio(userId: string) {
     .sort({ learnedAt: -1, createdAt: -1 }).lean();
   return { user, learnings };
 }
+
+// 홈 화면: 사이트 주인의 이름·소개와 공개한 학습 기록만 가져옵니다.
+export async function getHomeData(ownerId: string) {
+  await connectDB();
+  const user = await User.findById(ownerId).select("name bio").lean();
+  const learnings = await Learning.find({ userId: ownerId, isPublic: true })
+    .select("title category description learnedAt")
+    .sort({ learnedAt: -1, createdAt: -1 }).lean();
+  return { name: user?.name, bio: user?.bio, learnings };
+}

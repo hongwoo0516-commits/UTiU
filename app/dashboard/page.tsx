@@ -5,6 +5,7 @@ import { getOwnLearnings, requireUser } from '@/lib/data'
 import { LearningCard } from '@/components/learning-card'
 import { CopyLink } from '@/components/copy-link'
 import { ClassProject, isClassProjectOwner } from '@/components/class-project'
+import { LearningStats } from '@/components/learning-stats'
 
 export const metadata: Metadata = {
   title: '내 학습 기록',
@@ -66,6 +67,9 @@ export default async function DashboardPage() {
       </aside>
       <div className="dashboard-main">
       {isClassProjectOwner(user.id) && <ClassProject />}
+      {records.length > 0 && (
+        <LearningStats records={records} note="비공개 기록도 함께 셌어요. 나만 볼 수 있어요." />
+      )}
       {records.length > 0 && (
         <section className="records-section">
           <div className="records-heading">
