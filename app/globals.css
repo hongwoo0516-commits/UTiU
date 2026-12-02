@@ -1090,3 +1090,6 @@ textarea.auto-grow { resize: none; overflow: hidden; min-height: 120px; max-heig
   .header-inner .button.small svg { display: none; }
   .theme-toggle { width: 30px; height: 30px; }
 }
+
+/* 홈 화면 이름: 색이 흐르지 않고 한 가지 색으로 고정 */
+.home-hero h1 { background: none; color: var(--ink); animation: none; }
