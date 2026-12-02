@@ -219,6 +219,9 @@ test("posts and notices persist, render safely, and enforce author ownership", a
   await expect(admin.getByRole("heading", { name: "관리자님, 안녕하세요" })).toBeVisible();
   await expect(admin.getByText("관리자 모드")).toBeVisible();
   await expect(admin.getByText("관리자에게만 보이는 화면입니다.")).toBeVisible();
+  // 관리자 메뉴에는 방문자용 소개·프로젝트가 없습니다.
+  await expect(admin.getByRole("navigation", { name: "페이지 메뉴" }).getByRole("link", { name: "소개" })).toHaveCount(0);
+  await expect(admin.getByRole("navigation", { name: "페이지 메뉴" }).getByRole("link", { name: "프로젝트" })).toHaveCount(0);
   if (process.env.UTIU_SHOT_DIR) await admin.screenshot({ path: `${process.env.UTIU_SHOT_DIR}/admin-home.png`, fullPage: true });
   await admin.goto("/about");
   await expect(admin.getByText("방문자에게 보이는 화면을 미리 보고 있어요.")).toBeVisible();

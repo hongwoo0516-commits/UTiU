@@ -80,8 +80,8 @@ export async function AdminHome() {
         <section className="admin-panel" aria-labelledby="content-edit">
           <div className="admin-panel-head"><h2 id="content-edit">사이트 내용 고치기</h2></div>
           <ul className="admin-tips">
-            <li><Link href="/about">소개 페이지</Link><small>lib/profile.ts</small></li>
-            <li><Link href="/projects">프로젝트</Link><small>lib/projects.ts</small></li>
+            <li><span>소개 페이지</span><small>lib/profile.ts</small></li>
+            <li><span>프로젝트</span><small>lib/projects.ts</small></li>
             <li><Link href="/?view=public">방문자 홈</Link><small>app/page.tsx</small></li>
           </ul>
           <form action={adminLogoutAction}><button type="submit" className="button secondary admin-logout">관리자 나가기</button></form>

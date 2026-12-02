@@ -992,7 +992,7 @@ textarea.auto-grow { resize: none; overflow: hidden; min-height: 120px; max-heig
 .admin-storage-track span { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--primary), var(--accent)); }
 .admin-tips { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
 .admin-tips li { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
-.admin-tips a { font-weight: 600; color: var(--primary); }
+.admin-tips a, .admin-tips span { font-weight: 600; color: var(--primary); }
 .admin-tips small { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .admin-logout { padding: 8px 14px; font-size: 13px; }
 @media (max-width: 760px) {
