@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, BookOpen, Globe2 } from 'lucide-react'
-import { PROJECTS, getProject } from '@/lib/projects'
+import { CHRONOLOGICAL, PROJECTS, getProject } from '@/lib/projects'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -20,9 +20,10 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params
   const project = getProject(slug)
   if (!project) notFound()
-  const index = PROJECTS.indexOf(project)
-  const prev = PROJECTS[index - 1]
-  const next = PROJECTS[index + 1]
+  // 시작한 달 순서로 이전(먼저 한 것)·다음(나중에 한 것)을 정합니다.
+  const index = CHRONOLOGICAL.indexOf(project)
+  const prev = CHRONOLOGICAL[index - 1]
+  const next = CHRONOLOGICAL[index + 1]
   return (
     <div className="container project-detail">
       <Link href="/projects" className="back-link">

@@ -73,6 +73,32 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: 'tandanji',
+    title: '탄단지 계산기',
+    subtitle: '식단과 영양을 기록하는 팀 헬스케어 서비스',
+    course: '웹서버보안프로그래밍 · 팀 프로젝트',
+    semester: '2026년 2학기',
+    period: '2026.10 ~ 2026.11',
+    kind: '팀',
+    summary:
+      '성별, 나이, 키, 체중과 활동량으로 나에게 맞는 하루 칼로리와 탄수화물·단백질·지방(탄단지) 목표를 계산하고, 식단을 기록해 목표와 비교할 수 있는 서비스입니다. 곰 코치가 안내하는 3D 운동 공간으로 시작합니다.',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'MongoDB · Mongoose', 'Auth.js v5', 'Tailwind CSS 4', 'Three.js'],
+    repo: 'https://github.com/hellovkd/JBU-Web-programing-team-project',
+    highlights: [
+      '신체 정보와 활동량으로 하루 칼로리·탄단지 목표 계산과 기록',
+      '공공데이터 식품영양성분 API로 음식 검색, 자주 먹는 음식 등록',
+      '끼니별 식단 기록과 1일·7일·30일 식단 통계',
+      '남은 영양소를 바탕으로 한 식단 추천',
+      'Three.js로 만든 곰 코치의 3D 운동 공간 첫 화면',
+      'Auth.js 회원가입·로그인과 본인 기록만 조회하는 권한 확인',
+    ],
+    work: [
+      '팀원으로 참여',
+      '기능별 폴더(목표·영양·식단·추천·통합)로 나누어 협업',
+    ],
+    team: '팀 프로젝트',
+  },
+  {
     slug: 'web-pedia-final',
     title: 'Web-Pedia 2.0',
     subtitle: '웹 개발 문법과 보안 백과사전',
@@ -196,3 +222,7 @@ export const PROJECTS: Project[] = [
 export function getProject(slug: string) {
   return PROJECTS.find((project) => project.slug === slug)
 }
+
+// PROJECTS는 최신순이라, 뒤집은 다음 시작한 달('2026.10 ~ 현재'의 2026.10)로 정렬합니다.
+// 시작한 달이 같으면 목록에서 아래에 있던 것을 먼저 한 것으로 봅니다.
+export const CHRONOLOGICAL = [...PROJECTS].reverse().sort((a, b) => a.period.slice(0, 7).localeCompare(b.period.slice(0, 7)))

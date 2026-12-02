@@ -4,7 +4,7 @@ import { getHomeData } from '@/lib/data'
 import { PROJECTS } from '@/lib/projects'
 import { CLASS_PROJECT_OWNER_ID } from '@/components/class-project'
 import { LearningCard } from '@/components/learning-card'
-import { LearningStats } from '@/components/learning-stats'
+import { GrowthTimeline } from '@/components/growth-timeline'
 
 // 첫 화면: 로그인하지 않아도 사이트 주인의 소개, 대표 프로젝트, 학습 기록을 보여 줍니다.
 export const dynamic = 'force-dynamic'
@@ -70,7 +70,7 @@ export default async function Home() {
       </section>
 
       <div className="home-section">
-        <LearningStats records={learnings} note="포트폴리오에 공개한 기록만 셌어요." />
+        <GrowthTimeline />
       </div>
 
       <section className="home-section" aria-labelledby="recent-title">

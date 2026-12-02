@@ -188,36 +188,69 @@ test("posts and notices persist, render safely, and enforce author ownership", a
   await other.getByLabel("내용", { exact: true }).fill("내가 작성한 글만 삭제할 수 있습니다.");
   await other.getByRole("button", { name: "등록하기" }).click();
   await expect(other.getByRole("heading", { name: "다른 사용자가 작성한 글", exact: true })).toBeVisible();
-  await other.locator('input[name="id"]').evaluate((input, id) => { (input as HTMLInputElement).value = id; }, postId);
-  other.once("dialog", (dialog) => dialog.accept());
-  await other.getByRole("button", { name: "삭제", exact: true }).click();
-  await expect(other.getByText("글을 찾을 수 없습니다.", { exact: true })).toBeVisible();
+  // 일반 사용자는 자기 글이라도 삭제 버튼이 없고, 공지를 쓸 수 없습니다.
+  await expect(other.getByRole("button", { name: "삭제", exact: true })).toHaveCount(0);
+  await other.goto("/posts");
+  await expect(other.getByRole("link", { name: "공지쓰기", exact: true })).toHaveCount(0);
+  await other.goto("/posts/new?kind=notice");
+  await expect(other.getByLabel("글 종류", { exact: true })).toHaveCount(0);
+  // 화면을 우회해 공지로 보내도 서버가 거절합니다.
+  await other.getByLabel("제목", { exact: true }).fill("몰래 쓴 공지");
+  await other.getByLabel("내용", { exact: true }).fill("관리자가 아니면 거절되어야 합니다.");
+  await other.locator('input[name="kind"]').evaluate((input) => { (input as HTMLInputElement).value = "notice"; });
+  await other.getByRole("button", { name: "등록하기" }).click();
+  await expect(other.getByText("공지는 관리자만 쓸 수 있습니다.", { exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "처음 작성한 게시글", exact: true })).toBeVisible();
 
-  await page.getByRole("link", { name: "수정", exact: true }).click();
-  await page.getByLabel("제목", { exact: true }).fill("수정된 공지글");
-  await page.getByLabel("글 종류", { exact: true }).selectOption("notice");
-  await page.getByRole("button", { name: "수정 완료" }).click();
-  await expect(page.getByRole("heading", { name: "수정된 공지글", exact: true })).toBeVisible();
-  await page.goto("/posts?kind=notice");
-  await expect(page.getByRole("link", { name: /수정된 공지글/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /다른 사용자가 작성한 글/ })).toHaveCount(0);
-  await page.getByRole("link", { name: "공지쓰기", exact: true }).click();
-  await expect(page.getByLabel("글 종류", { exact: true })).toHaveValue("notice");
-  await page.getByLabel("제목", { exact: true }).fill("새로 작성한 공지");
-  await page.getByLabel("내용", { exact: true }).fill("다음 시간에는 게시판 기능을 함께 살펴봅니다.");
-  await page.getByRole("button", { name: "등록하기" }).click();
-  await expect(page.getByRole("heading", { name: "새로 작성한 공지", exact: true })).toBeVisible();
-  const noticePath = new URL(page.url()).pathname;
+  // 관리자는 회원 로그인 없이 /admin에서 비밀번호로 들어갑니다.
+  const adminContext = await browser.newContext();
+  const admin = await adminContext.newPage();
+  await admin.goto("/admin");
+  await admin.getByLabel("관리자 비밀번호").fill("wrong-password-123");
+  await admin.getByRole("button", { name: "관리자로 들어가기" }).click();
+  await expect(admin.getByText("관리자 비밀번호가 맞지 않습니다.")).toBeVisible();
+  await admin.getByLabel("관리자 비밀번호").fill(process.env.UTIU_E2E_ADMIN_PASSWORD!);
+  await admin.getByRole("button", { name: "관리자로 들어가기" }).click();
+  await expect(admin.getByRole("heading", { name: "관리자 화면" })).toBeVisible();
+
+  // 관리자 화면에서 다른 사람의 글을 지웁니다.
+  const otherRow = admin.locator(".admin-post-list li", { hasText: "다른 사용자가 작성한 글" });
+  admin.once("dialog", (dialog) => dialog.accept());
+  await otherRow.getByRole("button", { name: "삭제", exact: true }).click();
+  await expect(admin).toHaveURL(/\/admin$/);
+  await expect(otherRow).toHaveCount(0);
+
+  // 공지를 쓰면 작성자는 '관리자'로 보입니다.
+  await admin.getByRole("link", { name: "공지 쓰기" }).click();
+  await expect(admin.getByLabel("글 종류", { exact: true })).toHaveValue("notice");
+  await expect(admin.getByLabel("작성자")).toHaveValue("관리자");
+  await admin.getByLabel("제목", { exact: true }).fill("새로 작성한 공지");
+  await admin.getByLabel("내용", { exact: true }).fill("다음 시간에는 게시판 기능을 함께 살펴봅니다.");
+  await admin.getByRole("button", { name: "등록하기" }).click();
+  await expect(admin.getByRole("heading", { name: "새로 작성한 공지", exact: true })).toBeVisible();
+  const noticePath = new URL(admin.url()).pathname;
   await other.goto(noticePath);
   await expect(other.getByRole("heading", { name: "새로 작성한 공지", exact: true })).toBeVisible();
-  await expect(other.getByText(`board-${email}`, { exact: true })).toHaveCount(0);
-  page.once("dialog", (dialog) => dialog.accept());
-  await page.getByRole("button", { name: "삭제", exact: true }).click();
-  await expect(page).toHaveURL(/\/posts$/);
+  await expect(other.getByRole("button", { name: "삭제", exact: true })).toHaveCount(0);
+  await expect(other.getByRole("link", { name: "수정", exact: true })).toHaveCount(0);
+
+  // 게시글 화면에서도 관리자는 수정·삭제할 수 있습니다.
+  await admin.getByRole("link", { name: "수정", exact: true }).click();
+  await admin.getByLabel("제목", { exact: true }).fill("수정된 공지글");
+  await admin.getByRole("button", { name: "수정 완료" }).click();
+  await expect(admin.getByRole("heading", { name: "수정된 공지글", exact: true })).toBeVisible();
+  admin.once("dialog", (dialog) => dialog.accept());
+  await admin.getByRole("button", { name: "삭제", exact: true }).click();
+  await expect(admin).toHaveURL(/\/posts$/);
   await other.goto(noticePath);
   await expect(other.getByRole("heading", { name: "페이지를 찾을 수 없어요" })).toBeVisible();
+
+  // 관리자에서 나가면 다시 비밀번호 화면이 나옵니다.
+  await admin.goto("/admin");
+  await admin.getByRole("button", { name: "관리자 나가기" }).click();
+  await expect(admin.getByLabel("관리자 비밀번호")).toBeVisible();
+  await adminContext.close();
   await visitor.close();
 });
 
