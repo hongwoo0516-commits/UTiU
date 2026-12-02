@@ -11,13 +11,6 @@ export const dynamic = 'force-dynamic'
 
 const FEATURED = PROJECTS.slice(0, 3)
 
-// 프로젝트에서 많이 쓴 기술 순서로 정리합니다.
-const TECH = (() => {
-  const counts = new Map<string, number>()
-  for (const p of PROJECTS) for (const t of p.stack) counts.set(t, (counts.get(t) || 0) + 1)
-  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name)
-})()
-
 async function loadHome() {
   try {
     return await getHomeData(CLASS_PROJECT_OWNER_ID)
@@ -52,14 +45,6 @@ export default async function Home() {
         <dl className="home-facts">
           <div><dt>프로젝트</dt><dd>{PROJECTS.length}<small>개</small></dd></div>
           <div><dt>공개한 학습 기록</dt><dd>{learnings.length}<small>개</small></dd></div>
-          <div className="home-facts-tech">
-            <dt>다뤄 본 기술</dt>
-            <dd>
-              <ul className="class-project-stack">
-                {TECH.map((t) => <li key={t}>{t}</li>)}
-              </ul>
-            </dd>
-          </div>
         </dl>
       </section>
 

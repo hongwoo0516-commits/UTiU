@@ -1,17 +1,19 @@
 :root {
-  color-scheme: light;
-  --background: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --ink: #1b2330;
-  --muted: #5f6b7a;
-  --primary: #1f3a68;
-  --primary-hover: #172d52;
-  --on-primary: #ffffff;
-  --soft: rgba(31, 58, 104, .07);
-  --border: #e1e5eb;
-  --border-strong: #c9d0da;
-  --danger: #b3261e;
+  color-scheme: dark;
+  /* 어두운 차콜 그린 + 청록 포인트 + 은은한 테라코타 보조색 */
+  --background: #0b0f0e;
+  --surface: #1d2726;
+  --surface-2: #2a3533;
+  --ink: #e3e8e5;
+  --muted: #94a19d;
+  --primary: #4fa69c;
+  --primary-hover: #63b8ae;
+  --accent: #d4926b;
+  --on-primary: #0d1312;
+  --soft: rgba(79, 166, 156, .12);
+  --border: #34423f;
+  --border-strong: #4a5a56;
+  --danger: #f08a80;
   --radius: 14px;
   --mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
 }
@@ -500,4 +502,239 @@ input:not([type="checkbox"]):focus, select:focus, textarea:focus { outline: none
   .heatmap-week:nth-child(-n+9) { display: none; }
   .heat-cell, .heatmap-days span { width: 11px; height: 11px; }
   .heatmap-days, .heatmap-week { grid-template-rows: 16px repeat(7, 11px); }
+}
+
+/* ---------- Polish: 기존 디자인은 그대로, 마감만 다듬음 ---------- */
+/* 한글과 영문이 같은 글꼴로 보이도록 */
+body { font-family: Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: rgba(31, 58, 104, .14); }
+
+/* 헤더: 스크롤해도 위에 붙어 있고 뒤가 살짝 비침 */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(246, 247, 249, .88); backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px); }
+
+/* 버튼: 부드러운 전환 */
+.button { transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
+.button.primary { box-shadow: 0 1px 2px rgba(27, 35, 48, .12); }
+.button.primary:hover { box-shadow: 0 6px 16px -6px rgba(31, 58, 104, .45); }
+.button svg, .text-link svg { transition: transform .15s; }
+.button:hover svg, .text-link:hover svg { transform: translateX(2px); }
+
+/* 카드: 아주 옅은 그림자, 마우스를 올리면 살짝 떠오름 */
+.featured-card, .learning-card, .learning-stats, .home-facts, .class-project, .stat-card, .project-pager a, .post-list, .post-article, .editor-card, .auth-card { box-shadow: 0 1px 2px rgba(27, 35, 48, .04); }
+.featured-card, .learning-card, .project-pager a { transition: border-color .15s, box-shadow .2s, transform .2s; }
+.featured-card:hover, .learning-card:hover, .project-pager a:hover { border-color: var(--border-strong); box-shadow: 0 12px 28px -14px rgba(27, 35, 48, .22); transform: translateY(-2px); }
+.featured-card:hover .featured-title { color: var(--primary); }
+.featured-title { transition: color .15s; }
+
+/* 홈 첫 화면 이름: 글자 간격을 조금 더 촘촘하게 */
+.home-hero h1 { letter-spacing: -2.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-card:hover, .learning-card:hover, .project-pager a:hover { transform: none; }
+}
+.dashboard-side, .portfolio-layout .public-profile, .project-facts { top: 96px; }
+
+/* ---------- Theme v2: 세이지 톤 + 은은한 효과 ---------- */
+/* 배경: 아주 옅은 색 번짐 두 개가 천천히 움직임 (눈에 거의 안 띄는 정도) */
+body::before {
+  content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38% 32% at 18% 12%, rgba(46, 104, 98, .16), transparent 70%),
+    radial-gradient(34% 30% at 85% 30%, rgba(181, 115, 78, .11), transparent 70%),
+    radial-gradient(40% 36% at 55% 95%, rgba(46, 104, 98, .10), transparent 70%);
+  filter: blur(20px);
+  animation: bg-drift 40s ease-in-out infinite alternate;
+}
+/* 배경: 아주 옅은 점 격자 */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(31, 42, 40, .07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%);
+}
+@keyframes bg-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4%, 3%, 0) scale(1.06); }
+}
+
+::selection { background: rgba(46, 104, 98, .2); color: var(--ink); }
+.site-header { background: rgba(230, 233, 228, .78); border-bottom-color: rgba(182, 190, 180, .6); }
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--primary); transform: scaleX(0); transition: transform .2s ease; }
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* 버튼: 청록 그라데이션, 올리면 살짝 떠오름 */
+.button.primary { background: linear-gradient(135deg, #357770, var(--primary) 60%, #275a55); }
+.button.primary:hover { background: linear-gradient(135deg, #2f6c66, var(--primary-hover)); box-shadow: 0 8px 20px -8px rgba(46, 104, 98, .55); transform: translateY(-1px); }
+.button.secondary { background: rgba(243, 244, 240, .7); }
+
+/* 포인트 문구 */
+.eyebrow { color: var(--accent); }
+.eyebrow::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+.public-profile .eyebrow::before, .error-page .eyebrow::before { display: none; }
+
+/* 홈 이름: 진한 글자에서 청록으로 은은하게 */
+.home-hero h1, .projects-heading h1, .project-detail-head h1 {
+  background: linear-gradient(100deg, var(--ink) 30%, var(--primary) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* 카드: 반투명 면 + 올리면 위쪽에 가는 색 선이 퍼짐 */
+.featured-card, .learning-card, .learning-stats, .home-facts, .class-project, .stat-card,
+.project-pager a, .post-list, .post-article, .editor-card, .auth-card, .portfolio-panel {
+  background: rgba(243, 244, 240, .82);
+  box-shadow: 0 1px 2px rgba(31, 42, 40, .05);
+}
+.featured-card, .learning-card, .project-pager a { position: relative; overflow: hidden; }
+.timeline-list > .learning-card { overflow: visible; }
+.featured-card::after, .learning-card::after, .project-pager a::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+}
+.featured-card:hover::after, .learning-card:hover::after, .project-pager a:hover::after { transform: scaleX(1); }
+.featured-card:hover, .learning-card:hover, .project-pager a:hover {
+  border-color: rgba(46, 104, 98, .35);
+  box-shadow: 0 14px 30px -16px rgba(31, 42, 40, .3);
+}
+.home-facts dd, .stat-card strong, .learning-stats-summary dd { color: var(--primary); }
+.featured-stack { color: var(--accent); }
+.project-row:hover { background: rgba(243, 244, 240, .7); }
+.post-row:hover { background: rgba(221, 226, 220, .6); }
+.home-cta { background: linear-gradient(120deg, rgba(46, 104, 98, .1), rgba(181, 115, 78, .08)); }
+
+/* 학습 분류 색: 새 톤에 맞춤 */
+.tag-1 { background: #e7e2ea; color: #6a5574; }
+.tag-2 { background: #f1e4d9; color: #8d5a3c; }
+.tag-3 { background: #dfe3df; color: #4e5b57; }
+.category-fill { background: linear-gradient(90deg, #3b7c75, var(--primary)); }
+.category-fill.fill-1 { background: #7a6284; }
+.category-fill.fill-2 { background: var(--accent); }
+.category-fill.fill-3 { background: #7d8a85; }
+
+input:not([type="checkbox"]), select, textarea { background: rgba(243, 244, 240, .9); }
+input:not([type="checkbox"]):focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(46, 104, 98, .15); }
+
+/* 등장 효과: 페이지를 열면 내용이 아래에서 부드럽게 올라옴 */
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.page-main > * { animation: rise-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+.home > *, .projects-page > *, .project-detail > *, .dashboard-layout > *, .portfolio-layout > * { animation: rise-in .7s cubic-bezier(.2, .7, .2, 1) both; }
+.home > :nth-child(2), .projects-page > :nth-child(2), .project-detail > :nth-child(2), .dashboard-layout > :nth-child(2), .portfolio-layout > :nth-child(2) { animation-delay: .08s; }
+.home > :nth-child(3), .projects-page > :nth-child(3), .project-detail > :nth-child(3) { animation-delay: .16s; }
+.home > :nth-child(n+4), .projects-page > :nth-child(n+4), .project-detail > :nth-child(n+4) { animation-delay: .24s; }
+
+/* 스크롤 효과: 카드가 화면에 들어올 때 살짝 떠오름 (지원하는 브라우저에서만) */
+@supports (animation-timeline: view()) {
+  .featured-list > li, .learning-grid > .learning-card, .project-list > li {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .page-main > *, .home > *, .projects-page > *, .project-detail > *, .dashboard-layout > *, .portfolio-layout > *,
+  .featured-list > li, .learning-grid > .learning-card, .project-list > li { animation: none; }
+  .button.primary:hover { transform: none; }
+}
+
+/* ---------- Dark theme: 밝은 색으로 고정된 부분을 어둡게 덮어씀 ---------- */
+input::placeholder, textarea::placeholder { color: #65716d; }
+.form-message.error { background: rgba(240, 138, 128, .12); }
+::selection { background: rgba(79, 166, 156, .32); color: var(--ink); }
+body::before {
+  background:
+    radial-gradient(38% 32% at 18% 12%, rgba(79, 166, 156, .12), transparent 70%),
+    radial-gradient(34% 30% at 85% 30%, rgba(212, 146, 107, .07), transparent 70%),
+    radial-gradient(40% 36% at 55% 95%, rgba(79, 166, 156, .08), transparent 70%);
+}
+body::after { background-image: radial-gradient(rgba(227, 232, 229, .06) 1px, transparent 1px); }
+.site-header { background: rgba(11, 15, 14, .8); border-bottom-color: rgba(54, 67, 63, .7); }
+
+.button.primary { background: linear-gradient(135deg, #5ab3a8, var(--primary) 60%, #3f8f86); color: var(--on-primary); }
+.button.primary:hover { background: linear-gradient(135deg, #6cc2b7, var(--primary-hover)); box-shadow: 0 8px 20px -8px rgba(79, 166, 156, .5); }
+.button.secondary { background: rgba(29, 39, 38, .85); }
+
+.featured-card, .learning-card, .learning-stats, .home-facts, .class-project, .stat-card,
+.project-pager a, .post-list, .post-article, .editor-card, .auth-card, .portfolio-panel {
+  background: rgba(29, 39, 38, .94);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 2px 10px -2px rgba(0, 0, 0, .55);
+}
+.portfolio-preview, .login-card { box-shadow: 0 18px 50px -22px rgba(0, 0, 0, .6); }
+.featured-card:hover, .learning-card:hover, .project-pager a:hover {
+  border-color: rgba(79, 166, 156, .45);
+  box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .7);
+}
+.project-row:hover { background: rgba(34, 44, 43, .7); }
+.post-row:hover { background: rgba(34, 44, 43, .7); }
+.home-cta { background: linear-gradient(120deg, rgba(79, 166, 156, .12), rgba(212, 146, 107, .08)); }
+
+.tag-1 { background: rgba(167, 140, 186, .16); color: #c3abd3; }
+.tag-2 { background: rgba(212, 146, 107, .16); color: #e2b08f; }
+.tag-3 { background: rgba(148, 161, 157, .16); color: #b4c0bc; }
+.category-fill { background: linear-gradient(90deg, #3f8f86, var(--primary)); }
+.category-fill.fill-1 { background: #9b82ab; }
+.category-fill.fill-3 { background: #7f8e89; }
+
+input:not([type="checkbox"]), select, textarea { background: rgba(11, 15, 14, .9); color: var(--ink); }
+input:not([type="checkbox"]):focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(79, 166, 156, .25); }
+
+/* ---------- Dark theme v2: 포인트 효과 ---------- */
+/* 배경 빛 번짐을 더 선명하게 */
+body::before {
+  background:
+    radial-gradient(36% 30% at 15% 10%, rgba(79, 166, 156, .22), transparent 70%),
+    radial-gradient(30% 28% at 88% 25%, rgba(212, 146, 107, .14), transparent 70%),
+    radial-gradient(38% 34% at 50% 100%, rgba(120, 110, 190, .12), transparent 70%);
+  animation-duration: 24s;
+}
+
+/* 이름: 청록 → 테라코타 그라데이션이 천천히 흐름 */
+.home-hero h1, .projects-heading h1, .project-detail-head h1 {
+  background: linear-gradient(100deg, var(--ink) 0%, var(--ink) 30%, var(--primary) 55%, var(--accent) 75%, var(--ink) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: text-flow 9s ease-in-out infinite alternate;
+}
+@keyframes text-flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* 히어로 아래 구분선을 빛나는 선으로 */
+.home-hero { border-bottom: 0; position: relative; }
+.home-hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary) 30%, var(--accent) 70%, transparent);
+  opacity: .6;
+}
+
+/* 숫자에 은은한 발광 */
+.home-facts dd, .stat-card strong, .learning-stats-summary dd { text-shadow: 0 0 18px rgba(79, 166, 156, .45); }
+
+/* 섹션 제목 앞 작은 포인트 막대 */
+.home-section-head h2 { display: flex; align-items: center; gap: 10px; }
+.home-section-head h2::before {
+  content: ""; width: 4px; height: 18px; border-radius: 2px;
+  background: linear-gradient(var(--primary), var(--accent));
+}
+
+/* 카드: 올리면 테두리와 주변이 청록빛으로 빛남 */
+.featured-card:hover, .learning-card:hover, .project-pager a:hover {
+  border-color: rgba(79, 166, 156, .6);
+  box-shadow: 0 0 0 1px rgba(79, 166, 156, .25), 0 18px 40px -18px rgba(79, 166, 156, .45), 0 14px 30px -16px rgba(0, 0, 0, .7);
+}
+.featured-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(80% 60% at 0% 0%, rgba(79, 166, 156, .14), transparent 70%);
+}
+.featured-card:hover::before { opacity: 1; }
+
+/* 주 버튼 발광 */
+.button.primary { box-shadow: 0 0 0 1px rgba(79, 166, 156, .3), 0 6px 22px -8px rgba(79, 166, 156, .6); }
+
+/* 잔디(히트맵) 진한 칸 발광 */
+.heat-cell.level-3 { box-shadow: 0 0 6px rgba(79, 166, 156, .7); }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero h1, .projects-heading h1, .project-detail-head h1 { animation: none; }
 }
