@@ -214,6 +214,23 @@ test("posts and notices persist, render safely, and enforce author ownership", a
   await admin.getByRole("button", { name: "관리자로 들어가기" }).click();
   await expect(admin.getByRole("heading", { name: "관리자 화면" })).toBeVisible();
 
+  // 관리자로 들어오면 홈은 관리자 홈, 다른 페이지는 '방문자 화면 미리보기'로 보입니다.
+  await admin.goto("/");
+  await expect(admin.getByRole("heading", { name: "관리자님, 안녕하세요" })).toBeVisible();
+  await expect(admin.getByText("관리자 모드")).toBeVisible();
+  await expect(admin.getByText("관리자에게만 보이는 화면입니다.")).toBeVisible();
+  if (process.env.UTIU_SHOT_DIR) await admin.screenshot({ path: `${process.env.UTIU_SHOT_DIR}/admin-home.png`, fullPage: true });
+  await admin.goto("/about");
+  await expect(admin.getByText("방문자에게 보이는 화면을 미리 보고 있어요.")).toBeVisible();
+  if (process.env.UTIU_SHOT_DIR) await admin.screenshot({ path: `${process.env.UTIU_SHOT_DIR}/admin-about.png` });
+  await admin.goto("/?view=public");
+  await expect(admin.getByRole("heading", { name: "대표 프로젝트" })).toBeVisible();
+  await expect(admin.getByText("방문자에게 보이는 화면을 미리 보고 있어요.")).toBeVisible();
+  await other.goto("/");
+  await expect(other.getByText("관리자 모드")).toHaveCount(0);
+  await expect(other.getByRole("heading", { name: "관리자님, 안녕하세요" })).toHaveCount(0);
+  await admin.goto("/admin");
+
   // 관리자 화면에서 다른 사람의 글을 지웁니다.
   const otherRow = admin.locator(".admin-post-list li", { hasText: "다른 사용자가 작성한 글" });
   admin.once("dialog", (dialog) => dialog.accept());

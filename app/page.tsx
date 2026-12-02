@@ -5,6 +5,8 @@ import { PROJECTS } from '@/lib/projects'
 import { CLASS_PROJECT_OWNER_ID } from '@/components/class-project'
 import { LearningCard } from '@/components/learning-card'
 import { GrowthTimeline } from '@/components/growth-timeline'
+import { AdminHome } from '@/components/admin-home'
+import { isAdmin } from '@/lib/admin'
 
 // 첫 화면: 로그인하지 않아도 사이트 주인의 소개, 대표 프로젝트, 학습 기록을 보여 줍니다.
 export const dynamic = 'force-dynamic'
@@ -21,7 +23,9 @@ async function loadHome() {
   }
 }
 
-export default async function Home() {
+export default async function Home({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
+  // 관리자는 관리자 홈을 보고, ?view=public이면 방문자 홈을 미리 봅니다.
+  if ((await isAdmin()) && (await searchParams).view !== 'public') return <AdminHome />
   const { name, bio, learnings } = await loadHome()
   const recent = learnings.slice(0, 3)
   return (
