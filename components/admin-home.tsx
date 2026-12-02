@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Eye, FileText, Megaphone, MessageSquare, Paperclip, ShieldCheck, Users } from "lucide-react";
 import { getAdminOverview } from "@/lib/admin-stats";
-import { formatBytes, MAX_TOTAL_BYTES } from "@/lib/attachment-rules";
+import { formatBytes } from "@/lib/attachment-rules";
 import { adminLogoutAction } from "@/app/actions/admin";
 
 const dateFormat = { timeZone: "Asia/Seoul", month: "2-digit", day: "2-digit" } as const;
@@ -74,7 +74,6 @@ export async function AdminHome() {
           <div className="admin-panel-head"><h2 id="storage">첨부 파일 저장 공간</h2></div>
           <p className="admin-storage-number"><strong>{formatBytes(o.fileBytes)}</strong> / {formatBytes(STORAGE_LIMIT)}</p>
           <span className="admin-storage-track" aria-hidden><span style={{ width: `${Math.max(storagePercent, o.fileBytes ? 1 : 0)}%` }} /></span>
-          <p className="admin-empty">MongoDB 무료 요금제 기준이에요. 글 하나에 최대 {formatBytes(MAX_TOTAL_BYTES)}까지 올릴 수 있어요.</p>
         </section>
 
         <section className="admin-panel" aria-labelledby="content-edit">

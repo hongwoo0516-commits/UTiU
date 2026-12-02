@@ -1082,5 +1082,5 @@ textarea.auto-grow { resize: none; overflow: hidden; min-height: 120px; max-heig
   .header-inner .button.small svg { display: none; }
 }
 
-/* 홈 화면 이름: 색이 흐르지 않고 한 가지 색으로 고정 */
-.home-hero h1 { background: none; color: var(--ink); animation: none; }
+/* 큰 제목(홈 이름, 소개, 프로젝트 목록·상세): 색이 흐르지 않고 한 가지 색으로 고정 */
+.home-hero h1, .about-hero h1, .projects-heading h1, .project-detail-head h1 { background: none; color: var(--ink); animation: none; }
