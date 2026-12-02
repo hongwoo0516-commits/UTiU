@@ -1004,7 +1004,7 @@ textarea.auto-grow { resize: none; overflow: hidden; min-height: 120px; max-heig
 }
 
 /* ==========================================================================
-   밝은 테마: <html data-theme="light">일 때 적용됩니다. (헤더의 해/달 버튼)
+   밝은 테마: 사이트 전체에 적용됩니다. (<html data-theme="light">, app/layout.tsx)
    ========================================================================== */
 :root[data-theme="light"] {
   color-scheme: light;
@@ -1075,20 +1075,11 @@ textarea.auto-grow { resize: none; overflow: hidden; min-height: 120px; max-heig
 /* 관리자 띠 */
 [data-theme="light"] .admin-bar { background: linear-gradient(90deg, rgba(255, 200, 160, .55), rgba(255, 225, 200, .35)); border-bottom-color: rgba(196, 112, 60, .3); }
 
-/* 해/달 테마 버튼 */
-.theme-toggle {
-  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
-  border: 1px solid var(--border-strong); background: var(--card); color: var(--accent);
-  transition: transform .3s ease, border-color .2s;
-}
-.theme-toggle:hover { border-color: var(--accent); transform: rotate(20deg); }
-@media (prefers-reduced-motion: reduce) { .theme-toggle:hover { transform: none; } }
 /* 작은 휴대폰: 테마 버튼까지 헤더 한 줄에 들어가도록 간격을 줄입니다. */
 @media (max-width: 420px) {
   .header-inner nav { gap: 11px; }
   .header-inner .button.small { padding: 8px 10px; gap: 4px; }
   .header-inner .button.small svg { display: none; }
-  .theme-toggle { width: 30px; height: 30px; }
 }
 
 /* 홈 화면 이름: 색이 흐르지 않고 한 가지 색으로 고정 */
