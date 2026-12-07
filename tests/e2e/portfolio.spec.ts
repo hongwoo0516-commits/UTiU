@@ -1,6 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import mongoose from "mongoose";
 import { mkdirSync } from "node:fs";
+import { base32Decode, currentStep, totpCode } from "../../lib/totp";
 
 const dbName = process.env.UTIU_E2E_DB!;
 const email = `${dbName}@example.com`;
@@ -203,16 +204,36 @@ test("posts and notices persist, render safely, and enforce author ownership", a
   await page.reload();
   await expect(page.getByRole("heading", { name: "처음 작성한 게시글", exact: true })).toBeVisible();
 
-  // 관리자는 회원 로그인 없이 /admin에서 비밀번호로 들어갑니다.
+  // 관리자는 회원 로그인 없이 /admin에서 비밀번호와 OTP로 들어갑니다.
+  const otpSecret = base32Decode(process.env.UTIU_E2E_ADMIN_TOTP!);
+  const otpNow = () => totpCode(otpSecret, currentStep());
   const adminContext = await browser.newContext();
   const admin = await adminContext.newPage();
   await admin.goto("/admin");
   await admin.getByLabel("관리자 비밀번호").fill("wrong-password-123");
+  await admin.getByLabel("OTP 6자리").fill(otpNow());
   await admin.getByRole("button", { name: "관리자로 들어가기" }).click();
-  await expect(admin.getByText("관리자 비밀번호가 맞지 않습니다.")).toBeVisible();
+  await expect(admin.getByText("관리자 비밀번호 또는 OTP 번호가 맞지 않습니다.")).toBeVisible();
+  // 비밀번호가 맞아도 OTP가 틀리면 들어갈 수 없습니다.
+  const wrongOtp = String((Number(otpNow()) + 500000) % 1000000).padStart(6, "0");
   await admin.getByLabel("관리자 비밀번호").fill(process.env.UTIU_E2E_ADMIN_PASSWORD!);
+  await admin.getByLabel("OTP 6자리").fill(wrongOtp);
+  await admin.getByRole("button", { name: "관리자로 들어가기" }).click();
+  await expect(admin.getByText("관리자 비밀번호 또는 OTP 번호가 맞지 않습니다.")).toBeVisible();
+  const usedOtp = otpNow();
+  await admin.getByLabel("관리자 비밀번호").fill(process.env.UTIU_E2E_ADMIN_PASSWORD!);
+  await admin.getByLabel("OTP 6자리").fill(usedOtp);
   await admin.getByRole("button", { name: "관리자로 들어가기" }).click();
   await expect(admin.getByRole("heading", { name: "관리자 화면" })).toBeVisible();
+  // 한 번 쓴 OTP 번호로는 다시 들어갈 수 없습니다.
+  const replayContext = await browser.newContext();
+  const replay = await replayContext.newPage();
+  await replay.goto("/admin");
+  await replay.getByLabel("관리자 비밀번호").fill(process.env.UTIU_E2E_ADMIN_PASSWORD!);
+  await replay.getByLabel("OTP 6자리").fill(usedOtp);
+  await replay.getByRole("button", { name: "관리자로 들어가기" }).click();
+  await expect(replay.getByText("관리자 비밀번호 또는 OTP 번호가 맞지 않습니다.")).toBeVisible();
+  await replayContext.close();
 
   // 관리자로 들어오면 홈은 관리자 홈, 다른 페이지는 '방문자 화면 미리보기'로 보입니다.
   await admin.goto("/");

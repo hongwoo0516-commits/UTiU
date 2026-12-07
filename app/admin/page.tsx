@@ -16,7 +16,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <section className="auth-card">
         <p className="eyebrow">ADMIN</p>
         <h1>관리자</h1>
-        <p className="admin-lead">관리자 비밀번호로 들어갑니다. 회원 계정 로그인과는 따로예요.</p>
+        <p className="admin-lead">관리자 비밀번호와 휴대폰 인증 앱의 OTP 번호로 들어갑니다. 회원 계정 로그인과는 따로예요.</p>
         <AdminLoginForm />
       </section>
     </div>;
