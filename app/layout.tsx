@@ -4,7 +4,7 @@ import { PageShell } from "@/components/page-shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "배움이 쌓이는 나의 포트폴리오", template: "%s | 배움 포트폴리오" },
+  title: { default: "개인 포트폴리오", template: "%s | 개인 포트폴리오" },
   description: "오늘 배운 것을 기록하고, 나의 성장 과정을 포트폴리오로 보여 주세요.",
 };
 
